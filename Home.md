@@ -41,7 +41,7 @@ STATUS_CODE: 200 OK
 }
 ```
 
-## Create Album
+## Create Album (Is Authenticated)
 ```
 POST /api/albums/
 ```
@@ -67,7 +67,7 @@ STATUS_CODE: 201 Create
 }
 ```
 
-## Update Album
+## Update Album (Is Authenticated)
 ```
 PATCH /api/albums/{album_id}/
 ```
@@ -87,3 +87,59 @@ title: string
 STATUS_CODE: 204 NoContent
 {}
 ```
+
+# Photo
+
+## Photo List (Is Authenticated)
+```
+GET /api/photos/
+```
+
+### Headers
+```
+Authorization: Token {token_value}
+```
+
+### Response
+```
+STATUS_CODE: 200 OK
+[
+    {
+        "album": Integer (album id),
+        "title": String,
+        "photo": String(type URL),
+        "user": Integer (user id),
+        "latitude": Float,
+        "longitude": Float
+    }
+]
+```
+
+## Create Photo (Is Authenticated)
+```
+POST /api/photos/
+```
+
+### Headers
+```
+Authorization: Token {token_value}
+```
+
+### Params
+```
+photo: Image
+album: Integer (album id)
+```
+
+### Response
+```
+STATUS_CODE: 201 Created
+{
+    "album": Integer (album id),
+    "title": String,
+    "photo": String(type URL),
+    "user": Integer (user id),
+    "latitude": Float,
+    "longitude": Float
+}
+````
